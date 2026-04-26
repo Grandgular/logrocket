@@ -1,0 +1,52 @@
+{
+  "name": "@grandgular/logrocket-angular",
+  "version": "0.1.0",
+  "description": "Angular 18–21 SSR-safe DI companion for the official LogRocket Web SDK: provideLogRocket, LogRocketService, privacy helpers, optional user-flow labels, and @grandgular/logrocket-angular/testing (community-maintained).",
+  "keywords": [
+    "logrocket-angular",
+    "angular",
+    "angular18",
+    "angular19",
+    "angular20",
+    "angular21",
+    "logrocket",
+    "session-replay",
+    "monitoring",
+    "standalone",
+    "typescript",
+    "ngx",
+    "di",
+    "error-tracking",
+    "observability",
+    "user-session",
+    "frontend-monitoring"
+  ],
+  "author": {
+    "name": "Andrei Shpileuski",
+    "url": "https://github.com/Grandgular"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Grandgular/logrocket.git",
+    "directory": "libs/logrocket-angular"
+  },
+  "homepage": "https://github.com/Grandgular/logrocket/tree/main/libs/logrocket-angular#readme",
+  "bugs": {
+    "url": "https://github.com/Grandgular/logrocket/issues"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  },
+  "peerDependencies": {
+    "@angular/common": ">=18.0.0 <22.0.0",
+    "@angular/core": ">=18.0.0 <22.0.0",
+    "logrocket": "^8.0.0",
+    "rxjs": "^7.5.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false
+}
