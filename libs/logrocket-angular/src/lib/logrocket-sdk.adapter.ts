@@ -50,6 +50,10 @@ export class LogRocketSdkAdapter {
         }
         return m as unknown as LogRocketSdk;
       });
+      // Allow a retry if the chunk fails to load (offline, ad blocker, etc.).
+      this.loadPromise.catch(() => {
+        this.loadPromise = null;
+      });
     }
     this.sdk = await this.loadPromise;
     return this.sdk;

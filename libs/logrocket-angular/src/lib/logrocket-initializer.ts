@@ -1,4 +1,4 @@
-import { Injectable, PLATFORM_ID, inject } from '@angular/core';
+import { Injectable, PLATFORM_ID, inject, isDevMode } from '@angular/core';
 import { isLogRocketBrowser } from './browser-env';
 import { LOGROCKET_CONFIG_SOURCE } from './logrocket-config.token';
 import { buildLogRocketSdkInitOptions } from './logrocket-merge-init-options';
@@ -6,11 +6,6 @@ import { LogRocketRuntimeState } from './logrocket-runtime.state';
 import { LogRocketSdkAdapter } from './logrocket-sdk.adapter';
 import { LogRocketService } from './logrocket.service';
 import { shouldRecordLogRocketSession } from './logrocket-sampling';
-
-function isAngularDevMode(): boolean {
-  return typeof (globalThis as { ngDevMode?: boolean }).ngDevMode !== 'undefined' &&
-    !!(globalThis as { ngDevMode?: boolean }).ngDevMode;
-}
 
 @Injectable()
 export class LogRocketInitializer {
@@ -72,7 +67,7 @@ export class LogRocketInitializer {
     } catch (err) {
       this.runtime.configReady.set(true);
       this.logRocket.discardPendingOps();
-      if (isAngularDevMode()) {
+      if (isDevMode()) {
         console.warn('@grandgular/logrocket-angular: initializer failed', err);
       }
     }

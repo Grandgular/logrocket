@@ -34,8 +34,32 @@ describe('shouldRecordLogRocketSession', () => {
         stableKey: 'k',
       },
     };
-    const withSalt = { ...base, sampling: { ...base.sampling, userIdSalt: 'salt' } };
-    expect(shouldRecordLogRocketSession(base)).not.toBe(shouldRecordLogRocketSession(withSalt));
+    const baseResult = shouldRecordLogRocketSession(base);
+    const differs = ['salt', 'a', 'b', 'c', 'd', 'e', 'f', 'g'].some((userIdSalt) => {
+      const withSalt = { ...base, sampling: { ...base.sampling, userIdSalt } };
+      return shouldRecordLogRocketSession(withSalt) !== baseResult;
+    });
+    expect(differs).toBe(true);
+  });
+
+  it('distributes stable keys roughly evenly', () => {
+    let included = 0;
+    const n = 5000;
+    for (let i = 0; i < n; i++) {
+      const cfg = {
+        appId: 'a',
+        sampling: {
+          sessionSampleRatePercent: 30,
+          strategy: 'stable-key' as const,
+          stableKey: `user-${i}`,
+        },
+      };
+      if (shouldRecordLogRocketSession(cfg)) {
+        included++;
+      }
+    }
+    expect(included / n).toBeGreaterThan(0.27);
+    expect(included / n).toBeLessThan(0.33);
   });
 
   it('falls back to random when stable-key is empty', () => {

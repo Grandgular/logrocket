@@ -25,7 +25,6 @@ export function createNoOpLogRocketService(): LogRocketService {
     captureMessage: noop,
     discardPendingOps: noop,
     sdkVersion: () => undefined,
-    version: () => undefined,
     log: noop,
   } as unknown as LogRocketService;
 }

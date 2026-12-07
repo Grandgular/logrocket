@@ -33,7 +33,7 @@ import {
         <li>Initialized: {{ lr.isInitialized() }}</li>
         <li>Session URL (sync): {{ lr.sessionUrl() ?? '—' }}</li>
         <li>Session URL (stream): {{ (lr.sessionUrl$ | async) ?? '—' }}</li>
-        <li>SDK version: {{ lr.version() ?? '—' }}</li>
+        <li>SDK version: {{ lr.sdkVersion() ?? '—' }}</li>
       </ul>
     </section>
 
