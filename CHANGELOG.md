@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-07
+
+### Changed
+
+- Version bump only. The `1.0.0` git tag and GitHub Release exist, but `1.0.0` was never published to npm; `1.0.1` is the first npm release containing the changes listed under 1.0.0 below.
+
 ## [1.0.0] - 2026-12-07
 
 ### Changed
@@ -37,6 +43,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Root and library README: clarify unofficial / community-maintained status; document `rxjs` peer.
 - Library `package.json` description and keywords expanded for npm discovery; publishable README with quickstart and badges; root `CHANGELOG.md` copied into the npm artifact after build (`build:lib` script).
 
-[Unreleased]: https://github.com/Grandgular/logrocket/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/Grandgular/logrocket/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/Grandgular/logrocket/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/Grandgular/logrocket/compare/v0.1.0...v1.0.0
 [0.1.0]: https://github.com/Grandgular/logrocket/releases/tag/v0.1.0

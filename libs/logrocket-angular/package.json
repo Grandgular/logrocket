@@ -1,6 +1,6 @@
 {
   "name": "@grandgular/logrocket-angular",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Angular 18–21 SSR-safe DI companion for the official LogRocket Web SDK: provideLogRocket, LogRocketService, privacy helpers, optional user-flow labels, and @grandgular/logrocket-angular/testing (community-maintained).",
   "keywords": [
     "logrocket-angular",
