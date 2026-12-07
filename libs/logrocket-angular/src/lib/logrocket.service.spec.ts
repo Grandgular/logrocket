@@ -117,7 +117,7 @@ describe('LogRocketService', () => {
     setupBrowser();
     const svc = TestBed.inject(LogRocketService);
     expect(svc.sdkVersion()).toBe('8.0.0');
-    expect(svc.version()).toBe('8.0.0');
+    expect(svc.sdkVersion()).toBe('8.0.0');
   });
 
   it('queues identify until initialized then flushes via effect', async () => {
@@ -145,5 +145,40 @@ describe('LogRocketService', () => {
     runtime.initialized.set(true);
     TestBed.tick();
     expect(mock.identify).toHaveBeenCalledWith('u1', undefined);
+  });
+
+  it('queues captureException/captureMessage/log until config and SDK are ready', () => {
+    setupBrowser();
+    runtime.configReady.set(false);
+    runtime.initialized.set(false);
+    mock.isInitialized.mockReturnValue(false);
+    const svc = TestBed.inject(LogRocketService);
+    const err = new Error('early');
+    svc.captureException(err);
+    svc.captureMessage('early msg');
+    svc.log('hi', 1);
+    expect(mock.captureException).not.toHaveBeenCalled();
+    mock.isInitialized.mockReturnValue(true);
+    runtime.configReady.set(true);
+    runtime.initialized.set(true);
+    TestBed.tick();
+    expect(mock.captureException).toHaveBeenCalledWith(err, undefined);
+    expect(mock.captureMessage).toHaveBeenCalledWith('early msg', undefined);
+    expect(mock.log).toHaveBeenCalledWith('hi', 1);
+  });
+
+  it('drops queued ops when manual init fails', async () => {
+    setupBrowser();
+    runtime.initialized.set(false);
+    mock.isInitialized.mockReturnValue(false);
+    mock.init.mockRejectedValue(new Error('load failed'));
+    const svc = TestBed.inject(LogRocketService);
+    svc.track('x');
+    await expect(svc.init()).rejects.toThrow('load failed');
+    mock.init.mockResolvedValue(undefined);
+    mock.isInitialized.mockReturnValue(true);
+    runtime.initialized.set(true);
+    TestBed.tick();
+    expect(mock.track).not.toHaveBeenCalled();
   });
 });

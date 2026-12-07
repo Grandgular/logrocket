@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-07
+
+### Changed
+
+- **Breaking:** removed `LogRocketService.version()`; use `sdkVersion()` instead. `createNoOpLogRocketService()` no longer exposes `version`.
+- Session sampling with `strategy: 'stable-key'` now uses 32-bit FNV-1a for bucketing, so the same key may land in a different bucket than in 0.1.0.
+- Dev-mode detection in the initializer uses Angular's `isDevMode()`.
+
+### Fixed
+
+- A failed dynamic `import('logrocket')` is no longer cached; a later `init()` retries the load.
+- A failed manual `LogRocketService.init()` discards queued operations before rethrowing.
+- `captureException`, `captureMessage` and `log` called before config or SDK are ready are now queued and flushed after init instead of being dropped.
+
 ## [0.1.0] - 2026-04-27
 
 ### Added
@@ -23,5 +37,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Root and library README: clarify unofficial / community-maintained status; document `rxjs` peer.
 - Library `package.json` description and keywords expanded for npm discovery; publishable README with quickstart and badges; root `CHANGELOG.md` copied into the npm artifact after build (`build:lib` script).
 
-[Unreleased]: https://github.com/Grandgular/logrocket/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/Grandgular/logrocket/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/Grandgular/logrocket/compare/v0.1.0...v1.0.0
 [0.1.0]: https://github.com/Grandgular/logrocket/releases/tag/v0.1.0

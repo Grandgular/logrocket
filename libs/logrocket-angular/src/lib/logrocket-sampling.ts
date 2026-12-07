@@ -1,11 +1,13 @@
 import type { LogRocketAngularConfig } from './types';
 
+/** FNV-1a 32-bit; uniform enough for 0–99 bucketing. */
 function stableBucket0to99(key: string): number {
-  let h = 5381;
+  let h = 0x811c9dc5;
   for (let i = 0; i < key.length; i++) {
-    h = (h * 33) ^ key.charCodeAt(i);
+    h ^= key.charCodeAt(i);
+    h = Math.imul(h, 0x01000193);
   }
-  return Math.abs(h) % 100;
+  return (h >>> 0) % 100;
 }
 
 /**
